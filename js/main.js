@@ -1,12 +1,4 @@
 document.addEventListener('DOMContentLoaded', function () {
-  // Populate localized date placeholders
-  try {
-    const dateText = new Date().toLocaleDateString('de-DE');
-    document.querySelectorAll('.js-date').forEach(el => el.textContent = dateText);
-  } catch (e) {
-    // ignore
-  }
-
   // Back-to-top
   const backToTop = document.querySelector('.back-to-top');
   if (backToTop) {
