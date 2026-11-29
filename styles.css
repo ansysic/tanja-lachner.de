@@ -47,6 +47,7 @@
 :root {
   --header-h: 72px;
   --color-bg: #ffffff;
+  --color-surface: #f8f8fb;
   --color-text: #111111;
   --color-accent: #7d7eb0;
   --color-border: #eaeaea;
@@ -106,17 +107,19 @@ body {
 
 /* Responsive type scale */
 h1 {
-  font-size: clamp(2rem, 3vw + 1rem, 3.25rem);
+  font-size: clamp(2rem, 2.8vw + 0.9rem, 3.1rem);
+  text-wrap: balance;
 }
 h2 {
   font-size: clamp(1.5rem, 2.2vw + 0.7rem, 2.25rem);
+  text-wrap: balance;
 }
 h3 {
-  font-size: clamp(1.25rem, 1.4vw + 0.6rem, 1.5rem);
+  font-size: clamp(1.2rem, 1.3vw + 0.55rem, 1.45rem);
 }
 p,
 li {
-  font-size: clamp(1rem, 0.4vw + 0.95rem, 1.1rem);
+  font-size: clamp(0.98rem, 0.35vw + 0.92rem, 1.06rem);
 }
 
 /* Comfortable measure for long text */
@@ -137,10 +140,11 @@ li {
   width: 100%;
   height: 100%;
   background:
-    radial-gradient(circle 200px at 10% 15%, #b8b8ff, #ffffff00),
-    radial-gradient(circle 200px at 20% 25%, #7d7eb0, #ffffff00),
+    radial-gradient(circle 240px at 88% 22%, rgba(184, 184, 255, 0.48), #ffffff00),
+    radial-gradient(circle 200px at 78% 42%, rgba(125, 126, 176, 0.24), #ffffff00),
+    radial-gradient(circle 180px at 8% 85%, rgba(184, 184, 255, 0.2), #ffffff00),
     #FFFFFF;
-  filter: blur(16px);
+  filter: blur(18px);
   z-index: -1;
 }
 
@@ -158,12 +162,23 @@ li {
 
 /* Moved inline styles into classes for CSP hardening */
 .hero-section {
-  min-height: 500px;
+  overflow: hidden;
 }
 
 .profile-wrap {
-  width: 160px;
-  height: 160px;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(145deg, rgba(125, 126, 176, 0.45), rgba(184, 184, 255, 0.25));
+  box-shadow: 0 10px 28px rgba(125, 126, 176, 0.22);
+}
+
+@media (min-width: 768px) {
+  .profile-wrap {
+    width: 132px;
+    height: 132px;
+  }
 }
 
 .profile-img {
@@ -171,12 +186,116 @@ li {
   height: 100%;
   object-fit: cover;
   display: block;
+  border: 3px solid #ffffff;
 }
 
 /* Hero Content */
 .hero-content {
   position: relative;
   z-index: 1;
+}
+
+/* Section Helpers */
+.section-tint {
+  background-color: var(--color-surface);
+  border-top: 1px solid #efeff5;
+  border-bottom: 1px solid #efeff5;
+}
+
+.section-divider {
+  width: 64px;
+  height: 2px;
+  background-color: #d5d6e6;
+  border: 0;
+  opacity: 1;
+}
+
+.section-eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.section-subtitle {
+  max-width: 58ch;
+  color: #555562;
+}
+
+/* Ansatz Section */
+.ansatz-story p {
+  color: #2f2f38;
+}
+
+.ansatz-highlight {
+  background-color: #ffffff;
+  border: 1px solid #e6e6ee;
+  border-radius: var(--radius-card);
+  box-shadow: 0 4px 20px rgba(20, 20, 30, 0.04);
+}
+
+.ansatz-highlight-close {
+  border-top: 1px solid #efeff5;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+/* Service Method Tags */
+.method-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.method-tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #555685;
+  background-color: rgba(125, 126, 176, 0.11);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  line-height: 1.35;
+}
+
+/* Honorar Section */
+.honorar-card {
+  max-width: 620px;
+  border-color: #e5e5ef !important;
+  box-shadow: 0 6px 24px rgba(125, 126, 176, 0.07);
+}
+
+.price-list {
+  border-top: 1px solid #ececf3;
+  border-bottom: 1px solid #ececf3;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0.25rem;
+}
+
+.price-row + .price-row {
+  border-top: 1px dashed #e6e6f0;
+}
+
+.price-amount {
+  font-family: 'Playfair Display', serif;
+  font-variant-numeric: lining-nums;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.legal-note {
+  font-size: 0.82rem;
+  color: #6b6b7a;
+  line-height: 1.55;
 }
 
 /* Custom Button Styles */
@@ -214,6 +333,14 @@ li {
   background-color: rgba(0, 0, 0, 0.05);
   color: #333;
   border-color: #333;
+}
+
+.nav-link {
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-accent) !important;
 }
 
 /* Focus styles (accessible) */
